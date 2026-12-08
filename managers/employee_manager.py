@@ -1,7 +1,7 @@
 class EmployeeManager:
 
-    def __init__(self):
-        self.employees = []
+    def __init__(self, employees_list):
+        self.employees= employees_list
 
     # Add a new employee
     def add_employee(self, employee):
