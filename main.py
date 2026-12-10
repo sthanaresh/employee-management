@@ -1,0 +1,102 @@
+from models.freelancer import Freelancer
+from models.full_time_employee import FullTimeEmployee
+from models.part_time_employee import PartTimeEmployee
+from managers.employee_manager import EmployeeManager
+from storage.json_storage import JsonStorage
+
+storage = JsonStorage()
+try:
+    employees = storage.load_data()
+    manager = EmployeeManager(employees)
+    print(f"\n{len(employees)} employee(s) loaded successfully.")
+
+except (ValueError, OSError) as error:
+    print(f"\nUnable to load employee data: {error}")
+    print("Application cannot start safely.")
+
+
+# Display menu
+def display_menu():
+    print("\n" + "=" * 40)
+    print("       EMPLOYEE MANAGEMENT SYSTEM")
+    print("=" * 40)
+    print("1. Add Employee")
+    print("2. View All Employees")
+    print("3. Find Employee")
+    print("4. Update Employee")
+    print("5. Delete Employee")
+    print("6. Search by Department")
+    print("7. Calculate Total Payroll")
+    print("8. Exit")
+    print("=" * 40)
+
+
+# Add employee
+def add_employee():
+    print("\n--- ADD EMPLOYEE ---")
+
+    try:
+        print("\n Employee Type:")
+        print("1. Full-time")
+        print("2. Part-time")
+        print("3. Freelancer")
+        employee_type = input("\nSelect employee type: ")
+
+        employee_id = int(input("Enter Employee ID: "))
+        name = input("Enter Name: ")
+        email = input("Enter Email: ")
+        department = input("Enter Department: ")
+
+        if employee_type == "1":
+
+            annual_salary = float(input("Enter Annual Salary: "))
+
+            employee = FullTimeEmployee(
+                employee_id, name, email, department, annual_salary
+            )
+
+        elif employee_type == "2":
+
+            hourly_rate = float(input("Enter Hourly Rate: "))
+            working_hours = float(input("Enter Monthly Working Hours: "))
+
+            employee = PartTimeEmployee(
+                employee_id, name, email, department,
+                hourly_rate, working_hours
+            )
+
+        elif employee_type == "3":
+
+            project_rate = input("Enter Project Rate: ")
+            project_completed = float(input("Enter Project Completed: "))
+
+            employee = Freelancer(
+                employee_id, name, email, department,
+                project_rate, project_completed
+            )
+
+        else:
+            print("Invalid employee type!")
+            return
+
+        manager.add_employee(employee)
+        storage.save_changes(manager.employees)
+
+        print("\nEmployee added successfully!")
+
+    except ValueError as error:
+        print(f"Error: {error}")
+
+
+
+while True:
+
+    display_menu()
+
+    choice = input("Enter your choice (1-8): ").strip()
+
+    if choice == "1":
+        add_employee()
+
+
+
