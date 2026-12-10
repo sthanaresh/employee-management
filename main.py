@@ -87,7 +87,20 @@ def add_employee():
     except ValueError as error:
         print(f"Error: {error}")
 
+def view_all_employees():
+    print("\n--- ALL EMPLOYEES ---")
 
+    all_employees = manager.get_all_employees()
+
+    if not employees:
+        print("No employees found.")
+        return
+
+    for employee in all_employees:
+        employee.display_info()
+
+        print(f"Monthly Salary: €{employee.calculate_salary():.2f}")
+        print("-" * 30)
 
 while True:
 
@@ -98,5 +111,7 @@ while True:
     if choice == "1":
         add_employee()
 
+    elif choice == "2":
+        view_all_employees()
 
 
