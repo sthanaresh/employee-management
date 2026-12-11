@@ -186,6 +186,24 @@ def delete_employee():
     except ValueError:
         print("Please enter a valid employee ID.")
 
+def search_by_department():
+    print("\n--- SEARCH BY DEPARTMENT ---")
+
+    department = input("Enter Department: ")
+
+    employees = manager.search_by_department(department)
+
+    if not employees:
+        print("No employees found in this department.")
+        return
+
+    for employee in employees:
+        employee.display_info()
+        print(f"Monthly Salary: €{employee.calculate_salary():.2f}")
+        print("-" * 30)
+
+
+
 
 
 
@@ -210,6 +228,9 @@ while True:
 
     elif choice == "5":
         delete_employee()
+
+    elif choice == "6":
+        search_by_department()
 
     else:
         print("\nInvalid choice! Please select between 1 and 8.")
