@@ -102,6 +102,22 @@ def view_all_employees():
         print(f"Monthly Salary: €{employee.calculate_salary():.2f}")
         print("-" * 30)
 
+def find_employee():
+    print("\n--- FIND EMPLOYEE ---")
+    try:
+        employee_id = int(input("Enter Employee ID: "))
+
+        employee = manager.find_employee(employee_id)
+
+        if employee:
+            employee.display_info()
+            print(f"Monthly Salary: €{employee.calculate_salary():.2f}")
+        else:
+            print("Employee not found.")
+
+    except ValueError:
+        print("Please enter a valid employee ID.")
+
 while True:
 
     display_menu()
@@ -113,5 +129,13 @@ while True:
 
     elif choice == "2":
         view_all_employees()
+
+    elif choice == "3":
+        find_employee()
+
+    else:
+        print("\nInvalid choice! Please select between 1 and 8.")
+
+
 
 
