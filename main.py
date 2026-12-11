@@ -161,6 +161,33 @@ def update_employee():
     except ValueError as error:
         print(f"Error: {error}")
 
+def delete_employee():
+    print("\n--- DELETE EMPLOYEE ---")
+    try:
+        employee_id = int(input("Enter Employee ID: "))
+        employee = manager.find_employee(employee_id)
+        if employee is None:
+            print("Employee not found.")
+            return
+        confirmation = input(
+            f"Are you sure you want to delete {employee.name}? (y/n): "
+        )
+        if confirmation.lower() == "y":
+
+            manager.delete_employee(employee_id)
+
+            storage.save_changes(manager.get_all_employees())
+
+            print("Employee deleted successfully!")
+
+        else:
+            print("Deletion cancelled.")
+
+    except ValueError:
+        print("Please enter a valid employee ID.")
+
+
+
 
 
 while True:
@@ -180,6 +207,9 @@ while True:
 
     elif choice == "4":
         update_employee()
+
+    elif choice == "5":
+        delete_employee()
 
     else:
         print("\nInvalid choice! Please select between 1 and 8.")
