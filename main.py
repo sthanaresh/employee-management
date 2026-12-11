@@ -118,6 +118,51 @@ def find_employee():
     except ValueError:
         print("Please enter a valid employee ID.")
 
+def update_employee():
+    print("\n--- UPDATE EMPLOYEE ---")
+    try:
+        employee_id = int(input("Enter Employee ID: "))
+
+        employee = manager.find_employee(employee_id)
+
+        if employee is None:
+            print("Employee not found.")
+            return
+
+        print("\nLeave a field empty to keep its current value.")
+
+        name = input(f"Enter New Name [{employee.name}]: ")
+        email = input(f"Enter New Email [{employee.email}]: ")
+        department = input(
+            f"Enter New Department [{employee.department}]: "
+        )
+
+        updates = {}
+
+        if name:
+            updates["name"] = name
+
+        if email:
+            updates["email"] = email
+
+        if department:
+            updates["department"] = department
+
+        if not updates:
+            print("No changes made.")
+            return
+
+        manager.update_employee(employee_id, **updates)
+
+        storage.save_changes(manager.get_all_employees())
+
+        print("Employee updated successfully!")
+
+    except ValueError as error:
+        print(f"Error: {error}")
+
+
+
 while True:
 
     display_menu()
@@ -132,6 +177,9 @@ while True:
 
     elif choice == "3":
         find_employee()
+
+    elif choice == "4":
+        update_employee()
 
     else:
         print("\nInvalid choice! Please select between 1 and 8.")
