@@ -202,10 +202,10 @@ def search_by_department():
         print(f"Monthly Salary: €{employee.calculate_salary():.2f}")
         print("-" * 30)
 
-
-
-
-
+def calculate_total_payroll():
+    print("\n--- TOTAL PAYROLL ---")
+    total = manager.calculate_total_payroll()
+    print(f"Total Monthly Payroll: €{total:.2f}")
 
 
 while True:
@@ -231,6 +231,13 @@ while True:
 
     elif choice == "6":
         search_by_department()
+
+    elif choice == "7":
+        calculate_total_payroll()
+
+    elif choice == "8":
+        print("\nThank you for using Employee Management System!")
+        break
 
     else:
         print("\nInvalid choice! Please select between 1 and 8.")
