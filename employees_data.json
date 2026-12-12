@@ -1,0 +1,90 @@
+[
+    {
+        "employee_id": 1,
+        "name": "rex",
+        "email": "rex@gmail.com",
+        "department": "cs",
+        "annual_salary": 5000
+    },
+    {
+        "employee_id": 2,
+        "name": "ram",
+        "email": "ram@gmai.com",
+        "department": "management",
+        "hourly_rate": 4,
+        "monthly_working_hours": 40
+    },
+    {
+        "employee_id": 3,
+        "name": "Hari",
+        "email": "hari@gmail.com",
+        "department": "hr",
+        "project_rate": 7,
+        "project_completed": 10
+    },
+    {
+        "employee_id": 7,
+        "name": "ilhk",
+        "email": "abd@",
+        "department": "department",
+        "annual_salary": 4000
+    },
+    {
+        "employee_id": 10,
+        "name": "ram",
+        "email": "abd@",
+        "department": "department",
+        "annual_salary": 4000
+    },
+    {
+        "employee_id": 90,
+        "name": "rrrr",
+        "email": "abd@",
+        "department": "department",
+        "annual_salary": 4000
+    },
+    {
+        "employee_id": 111,
+        "name": "hhh",
+        "email": "hhh@",
+        "department": "gyy",
+        "annual_salary": 89999
+    },
+    {
+        "employee_id": 788,
+        "name": "hjj",
+        "email": "jkj",
+        "department": "jkj",
+        "annual_salary": 100
+    },
+    {
+        "employee_id": 666,
+        "name": "jkj",
+        "email": "kkk'",
+        "department": "jjjj",
+        "annual_salary": 1111111
+    },
+    {
+        "employee_id": 1111,
+        "name": "qqq",
+        "email": "www",
+        "department": "ddd",
+        "annual_salary": 5
+    },
+    {
+        "employee_id": 44,
+        "name": "gghgh",
+        "email": "uiui",
+        "department": "jk",
+        "hourly_rate": 9,
+        "monthly_working_hours": 30
+    },
+    {
+        "employee_id": 101,
+        "name": "shyam",
+        "email": "shyam@gmail.com",
+        "department": "hr",
+        "hourly_rate": 100.0,
+        "monthly_working_hours": 100.0
+    }
+]
